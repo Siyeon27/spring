@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<th:block th:replace="~{fragments/all :: cdn}"></th:block>
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{height: 950px;}
+#footer{height: 100px;}
+
+
+</style>
+<script type="text/javascript">
+$(function(){
+	$("#btn").click(function(){
+		$("#frm").submit();
+	}); //click
+});//ready
+
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block>
+	</div>
+	<div id="container">
+		<h2>대시보드</h2>
+		<a th:href="@{/manage/dashboard}">대시보드</a> |
+		<a th:href="@{/manage/memberList}">회원 관리</a> |
+		<strong>여러 정보를 한 눈에 볼 수 있는 디자인</strong>
+	</div>
+	<div id="footer">
+		<th:block th:replace="~{fragments/all :: footer}" />
+	</div>
+</div>
+</body>
+</html> 

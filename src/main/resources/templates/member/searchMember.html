@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<th:block th:replace="~{fragments/all :: cdn}"></th:block>
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{height: 950px;}
+#footer{height: 100px;}
+
+
+</style>
+<script type="text/javascript">
+$(function(){
+	
+});//ready
+
+function cesessionMember(id){
+	$("#userId").val(id);
+	
+	if(confirm(`${$("#userId").val()} 회원을 탈퇴시키겠습니까?`)){
+		$("#frm").submit();
+	}//end if
+	
+}
+
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block>
+	</div>
+	<div id="container">
+		<h2>회원조회</h2>
+		<form th:action="@{/member/memberCesessionProcess}" method="post" id="frm">
+			<input type="hidden" id="userId" />
+		</form>
+		<table>
+			<thead>
+				<tr>
+					<th>번호</th>
+					<th>아이디</th>
+					<th>이름</th>
+					<th>이메일</th>
+					<th>주소</th>
+					<th>가입일</th>
+					<th:block th:if="${param.role[0] eq 'S'}">
+						<th>탈퇴</th>
+					</th:block>
+				</tr>
+			</thead>
+				
+			<tbody>
+				<tr th:each="md, i : ${memberList}" th:object="${md}">
+					<td th:text="${i.count}"></td>
+					<td><input type="text" th:value="*{id}" name="id" readonly="readonly" /></td>
+					<td><input type="text" th:value="*{name}" name="name" readonly="readonly" /></td>
+					<td><input type="text" th:value="*{email}" name="email" /></td>
+					<td><input type="text" th:value="*{addr}" name="addr" /></td>
+					<td th:text="*{#dates.format(inputDate, 'yyyy-MM-dd EEEE')}"></td>
+					<th:block th:if="${param.role[0] eq 'S'}">
+						<td><input type="button" value="탈퇴" class="btn btn-sm btn-warning"
+								th:onclick="cesessionMember([[*{id}]])" /></td>
+					</th:block>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div id="footer">
+		<th:block th:replace="~{fragments/all :: footer}" />
+	</div>
+</div>
+</body>
+</html> 

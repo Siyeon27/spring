@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<th:block th:replace="~{fragments/all :: cdn}"></th:block>
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{height: 950px;}
+#footer{height: 100px;}
+
+
+</style>
+<script type="text/javascript">
+$(function(){
+	setDept();
+	
+	$("#btn").click(function(){
+		var deptno = $("#deptno").val();
+		if(deptno != "N/A"){//지점이 선택되었다면
+			//지점에 근무하는 사원들을 검색
+			var param={deptno: deptno};
+			
+			$.ajax({
+				url:"/ajax/searchEmpInDept",
+				data: param,
+				type: "GET",
+				dataType: "JSON",
+				error: function(xhr){
+					alert("지점의 사원정보를 검색할 수 없습니다. 잠시 후에 다시 시도해주세요.")
+					console.log(xhr.status);
+				},
+				success: function(jsonObj){
+					$("#empTab > tbody").empty();
+					
+					if(jsonObj.flag){
+						var dname = $("#deptno :selected").text();
+						$("#deptOutput").html(dname);
+						
+						if(jsonObj.data.length == 0){
+							$("#empTab > tbody:last").append(`<tr><td colspan='7' style="text-align: center"><strong>${dname}</strong>은 영업 준비중입니다.</td></tr>`)
+							return;
+						}
+						
+						$.each(jsonObj.data, function(i, ele){
+							var createTr = `<tr>
+								<td>${i + 1}</td>
+								<td>${ele.empno}</td>
+								<td>${ele.ename}</td>
+								<td>${ele.job}</td>
+								<td>${ele.sal}</td>
+								<td>${ele.comm}</td>
+								<td>${ele.hiredate}</td>
+							</tr>`;
+							
+							$("#empTab > tbody:last").append(createTr);
+						});//each
+					}//end if
+					
+				}//success
+			});//ajax
+		}//end if
+	});//click
+});//ready
+
+function setDept(){
+	$.ajax({
+		url:"/ajax/searchAllDept",
+		dataType:"JSON",
+		error: function(xhr){
+			alert("지점정보를 검색할 수 없습니다. 잠시 후에 다시 시도해주세요.");
+			console.log(xhr.status);
+		},
+		success: function(jsonObj){
+			var deptnoNode = $("#deptno")[0];
+			
+			deptnoNode.length = 1;
+			
+			if(jsonObj.flag){
+				$.each(jsonObj.data, function(i, ele){
+					deptnoNode.options[i+1] = new Option(ele.dname + "점", ele.deptno);
+				})//each
+			}//end if
+		}//success
+	});//ajax
+}//setDept
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block>
+	</div>
+	<div id="container">
+		<a th:href="@{/car/carAllSearch}">차량 전체 조회</a> |
+		<a th:href="@{/board/boardList?currentPage=1}">게시판</a> |
+		<a th:href="@{/day0123/bcrypt}">일방향 해쉬 (BCrypt)</a> |
+		<a th:href="@{/member/joinFrm}">회원가입</a> |
+		<a th:href="@{/member/searchMember?role=G}">회원정보 조회</a> |
+		<a th:href="@{/member/searchMember?role=S}">회원정보 조회</a> |
+		<th:block th:if="${session.userId eq null}">
+		<a th:href="@{/member/loginFrm}">로그인</a> |
+		</th:block>
+		<th:block th:unless="${session.userId eq null}">
+		<a th:href="@{/member/logout}">로그아웃</a> |
+		</th:block>
+		<div>
+			<strong>(주)워낭소리 지점 사원 조회</strong>
+			<select id="deptno">
+				<option value="N/A">---지점선택---</option>
+			</select>
+			<input type="button" value="검색" class="btn btn-sm btn-info" id="btn" />
+			<div id="empOutput">
+				<div><strong>[</strong><span id="deptOutput">지점명</span><strong>]</strong></div>
+				<table id="empTab" class="table table-hover">
+					<thead>
+						<tr>
+							<td>번호</td>
+							<td>사원번호</td>
+							<td>사원명</td>
+							<td>직무</td>
+							<td>연봉</td>
+							<td>보너스</td>
+							<td>입사일</td>
+						</tr>
+					</thead>
+					
+					<tbody>
+					
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div id="footer">
+		<th:block th:replace="~{fragments/all :: footer}" />
+	</div>
+</div>
+</body>
+</html> 

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<th:block th:replace="~{fragments/all :: cdn}"></th:block>
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{min-height: 950px;}
+#footer{height: 100px;}
+
+.carTitle{ font-size: 24px; }
+
+</style>
+<script type="text/javascript">
+$(function(){
+	
+});//ready
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block>
+	</div>
+	<div id="container">
+		<a href="/">메인화면</a>
+		<div class="carTitle">총 <span th:text="${allCarList.size()}"></span>건의 매물이 검색되었습니다.</div>
+		<table class="table table-hover">
+			<thead>
+				<tr>
+					<th>번호</th>
+					<th>이미지</th>
+					<th>년식</th>
+					<th>가격</th>
+					<th>옵션</th>
+					<th>배기량</th>
+					<th>입력일</th>
+				</tr>
+			</thead>
+			
+			<tbody>
+				<th:block th:if="${allCarList.empty}">
+					<tr>
+						<td colspan="7">검색된 차량이 없습니다.</td>
+					</tr>
+				</th:block>
+				<tr th:each="carDomain, i : ${allCarList}" th:object="${carDomain}">
+					<td th:text="${i.count}"></td>
+					<td><img th:src="@{/images/car_img/{img}(img=*{car_img})}" style="width: 80px; height: 60px;"></td>
+					<td th:text="*{car_year}"></td>
+					<td th:text="*{#numbers.formatInteger(price, 3, 'COMMA')}"></td>
+					<td th:text="*{car_option}"></td>
+					<td th:text="*{cc}"></td>
+					<td th:text="*{#dates.format(input_date, 'MM-dd-yyyy HH:mm:ss')}"></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div id="footer">
+		<th:block th:replace="~{fragments/all :: footer}" />
+	</div>
+</div>
+</body>
+</html> 

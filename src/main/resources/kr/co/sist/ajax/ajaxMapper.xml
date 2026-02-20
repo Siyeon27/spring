@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.sist.ajax">
+	<!-- 모든 부서명과 부서번호 검색 -->
+	<select id="selectAllDept" resultType="deptDomain">
+		select	deptno, dname, loc
+		from	dept
+	</select>
+	
+	<!-- 부서에 근무하는 사원 검색 -->
+	<select id="selectEmpInDept" resultType="empDomain" parameterType="int">
+		select	empno, ename, job, sal, comm, hiredate
+		from	emp
+		where	deptno=#{deptno}
+	</select>
+</mapper>

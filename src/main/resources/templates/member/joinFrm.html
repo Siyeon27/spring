@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<th:block th:replace="~{fragments/all :: cdn}"></th:block>
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{height: 950px;}
+#footer{height: 100px;}
+
+
+</style>
+<script type="text/javascript">
+$(function(){
+	$("#btn").click(function(){
+		$("#frm").submit();
+	}); //click
+});//ready
+
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block>
+	</div>
+	<div id="container">
+		<h2>회원가입</h2>
+		<form th:action="@{/member/joinProcess}" method="post" id="frm">
+			<label>아이디</label>
+			<input type="text" name="id" /><br />
+			<label>비밀번호</label>
+			<input type="password" name="password" /><br />
+			<label>이름</label>
+			<input type="text" name="name" /><br />
+			<label>이메일</label>
+			<input type="text" name="email" /><br />
+			<label>주소</label>
+			<input type="text" name="addr" /><br />
+			<input type="button" id="btn" value="가입" class="btn btn-info btn-sm" /><br />
+		</form>
+	</div>
+	<div id="footer">
+		<th:block th:replace="~{fragments/all :: footer}" />
+	</div>
+</div>
+</body>
+</html> 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+  PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+<properties resource="properties/database.properties" />
+  <typeAliases>
+	<typeAlias type="kr.co.sist.car.CarModelDomain" alias="cmoDomain"/>
+	<!-- 게시판에서 사용할 DTO, Domain -->
+	<typeAlias type="kr.co.sist.board.BoardDomain" alias="boardDomain"/>
+	<typeAlias type="kr.co.sist.board.BoardDTO" alias="boardDTO"/>
+	<typeAlias type="kr.co.sist.board.RangeDTO" alias="rangeDTO"/>
+	<!-- ajax에서 사용할 DTO, Domain -->
+	<typeAlias type="kr.co.sist.ajax.DeptDomain" alias="deptDomain"/>
+	<typeAlias type="kr.co.sist.ajax.EmpDomain" alias="empDomain"/>
+	<!-- member에서 사용할 DTO, Domain -->
+	<typeAlias type="kr.co.sist.member.MemberDTO" alias="memberDTO"/>
+	<typeAlias type="kr.co.sist.member.MemberDomain" alias="memberDomain"/>
+	<!-- login에서 사용할 DTO, Domain -->
+	<typeAlias type="kr.co.sist.member.login.LoginDTO" alias="loginDTO"/>
+  </typeAliases>
+  <environments default="development">
+    <environment id="development">
+      <transactionManager type="JDBC"/>
+      <dataSource type="POOLED">
+        <property name="driver" value="${driver}"/>
+        <property name="url" value="${url}"/>
+        <property name="username" value="${id}"/>
+        <property name="password" value="${pass}"/>
+      </dataSource>
+    </environment>
+  </environments>
+  <mappers>
+	<mapper resource="kr/co/sist/board/boardMapper.xml"/><!-- 게시판 쿼리 -->
+	<mapper resource="kr/co/sist/car/carMapper.xml"/><!-- 자동차 업무 -->
+	<mapper resource="kr/co/sist/ajax/ajaxMapper.xml"/><!-- AJAX 업무 -->
+	<mapper resource="kr/co/sist/member/memberMapper.xml"/><!-- 회원 -->
+	<mapper resource="kr/co/sist/member/login/loginMapper.xml"/><!-- 회원 로그인 -->
+  </mappers>
+</configuration>
