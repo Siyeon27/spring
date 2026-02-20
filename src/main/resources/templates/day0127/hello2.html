@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<!-- <th:block th:replace="~{fragments/all :: cdn}"></th:block> -->
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{height: 950px;}
+#footer{height: 100px;}
+
+
+</style>
+<script type="text/javascript">
+$(function(){
+	$("#btn").click(function(){
+		$("#frm").submit();
+	}); //click
+});//ready
+
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<!-- <th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block> -->
+	</div>
+	<div id="container">
+		hello2의 요청에 대한 응답
+		<div th:text="${msg}"></div>
+	</div>
+	<div id="footer">
+		<!-- <th:block th:replace="~{fragments/all :: footer}" /> -->
+	</div>
+</div>
+</body>
+</html> 
