@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+
+<style type="text/css">
+
+</style>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script type="text/javascript">
+var jsonObj;
+var strJson;
+
+$(function(){
+	$("#btn1").click(function(){
+		jsonObj={name:"민병조", age:20, addr:"서울시 강남구 대치동"};
+		
+		console.log(jsonObj);//객체 => parameter로 전달될 수 없다 => 객체를 문자열로 변환
+		
+		strJson = JSON.stringify(jsonObj);
+		console.log(strJson);
+		
+		var strJson2 = JSON.stringify(jsonObj, null, 2);
+		console.log(strJson2);
+		
+	});//click
+	
+	$("#btn2").click(function(){
+		var jsonObj2 = JSON.parse(strJson);
+		alert(strJson);
+		alert(jsonObj2);
+		
+	});//click
+	
+	//////////RESTful 사용//////////
+	$("#btnAdd").click(function(){
+		addMember();
+	});//click
+	
+	$("#btnAllSearch").click(function(){
+		searchAllMember();
+	});//click
+	
+	$("#btnOneSearch").click(function(){
+		searchOneMember();
+	});//click
+	
+	$("#btnUpdate").click(function(){
+		modifyMember();
+	});//click
+	
+	$("#btnRemove").click(function(){
+		removeMember();
+	});//click
+	
+});//ready
+
+function addMember(){
+	var id = $("#id").val();
+	var name = $("#name").val();
+	var age = $("#age").val();
+	
+	//입력된 값을 매개변수로 전달하기 위해 JSONObject 생성
+	var jsonParam={id:id, name:name, age:age};
+	var jsonParamStr = JSON.stringify(jsonParam);
+	
+	$.ajax({
+		url:"/members",
+		type:"POST",
+		contentType:"application/JSON",
+		data:jsonParamStr,
+		dataType:"JSON",
+		error: function(xhr){ alert(xhr.status); },
+		success: function(jsonObj){
+			//서버에서 응답된 JSONObject parsing
+			alert(jsonObj.msg);
+		}
+		
+	});
+	
+}
+
+function searchAllMember(){
+	$.ajax({
+		url:"/members",
+		type:"GET",
+		contentType:"application/JSON",
+		dataType:"JSON",
+		error: function(xhr){ alert(xhr.status); },
+		success: function(jsonArr){
+			var output=`<ul><li>전체 회원 수 ${jsonArr.length}명</li>`;
+			
+			if(jsonArr.length == 0){
+				output += "<li>회원 정보가 존재하지 않습니다</li>";
+			}//end if
+			
+			$.each(jsonArr, function(i, jsonObj){
+				output += `<li>아이디: ${jsonObj.id}, 이름: ${jsonObj.name},
+				나이: ${jsonObj.age}</li>`;
+			});
+			
+			output += "</ul>";
+			
+			$("#output").html(output);
+		}
+	});
+}
+
+function searchOneMember(){
+	var id = $("#id").val();
+	
+	if(id.trim() == ""){
+		alert("아이디는 필수 입력입니다");
+		return;
+	}//end if
+	
+	var uri=`/members/${id}`;
+	
+	$.ajax({
+		url: uri, //@GetMapping('/members/{userId}')
+		type: "GET",
+		dataType: "JSON",
+		error: function(xhr){ alert(xhr.status) },
+		success: function(jsonObj){
+			$("#id").val(jsonObj.id);
+			$("#name").val(jsonObj.name);
+			$("#age").val(jsonObj.age);
+			
+			var output = `<ul>
+								<li><strong>아이디: </strong>${jsonObj.id}</li>
+								<li><strong>이름: </strong>${jsonObj.name}</li>
+								<li><strong>나이: </strong>${jsonObj.age}</li>
+							</ul>`;
+							
+			$("#output").html(output);
+		}
+	});
+}
+
+function modifyMember(){
+	//아이디는 URL 뒤에 붙이고, 이름과 나이는 JSONObject로 전송
+	var id = $("#id").val();
+	var name = $("#name").val();
+	var age = $("#age").val();
+	var uri = `/members/${id}`;
+	
+	//입력된 값을 매개변수로 전달하기 위해 JSONObject 생성
+	var jsonParam={name:name, age:age};
+	var jsonParamStr = JSON.stringify(jsonParam);
+	
+	$.ajax({
+		url:uri,
+		type:"PUT", //@PutMapping("/members/id")
+		contentType:"application/JSON",
+		data:jsonParamStr,
+		dataType:"JSON",
+		error: function(xhr){ alert(xhr.status); },
+		success: function(jsonObj){
+			var msg;
+			
+			if(jsonObj.flag){
+				msg = `${id}님의 정보가 변경되었습니다`;
+			} else {
+				msg = `${id}의 회원은 존재하지 않습니다.`;
+			}
+			
+			 alert(msg);
+		}
+		
+	});
+}
+
+function removeMember(){
+	var id = $("#id").val();
+	
+	if(id.trim() == ""){
+		alert("아이디는 필수 입력입니다");
+		return;
+	}//end if
+	
+	var uri=`/members/${id}`;
+	
+	$.ajax({
+		url: uri, //@DeleteMapping('/members/{userId}')
+		type: "DELETE",
+		dataType: "JSON",
+		error: function(xhr){ alert(xhr.status) },
+		success: function(jsonObj){
+			var msg = `${id}에 해당하는 회원 정보가 존재하지 않습니다.`;
+			
+			if(jsonObj.flag){
+				msg = `<strong>${id}</strong> 회원님의 정보를 삭제하였습니다.`;
+			}//end if
+			
+			$("#output").html(msg);
+		}
+	});
+}
+
+</script>
+</head>
+<body>
+<input type="button" value="JSONObject을 문자열로 변환" class="btn btn-info btn-sm"
+	id="btn1" />
+	
+<input type="button" value="문자열의 JSONObject을 객체로 변환" class="btn btn-info btn-sm"
+	id="btn2" />
+	
+<a th:href="@{test/user/kim/num/1}">kim일반요청</a>
+<a th:href="@{test/user/park/num/2}">park일반요청</a>
+
+<div>
+	<h2>회원 정보 추가</h2>
+	<label>아이디</label><input type="text" name="id" id="id" /><br/>
+	<label>이름</label><input type="text" name="name" id="name" /><br/>
+	<label>나이</label><input type="text" name="age" id="age" /><br/>
+	
+	<input type="button" value="추가" id="btnAdd" class="btn btn-info btn-sm">
+	<input type="button" value="아이디검색" id="btnOneSearch" class="btn btn-info btn-sm">
+	<input type="button" value="변경" id="btnUpdate" class="btn btn-info btn-sm">
+	<input type="button" value="삭제" id="btnRemove" class="btn btn-info btn-sm">
+	<input type="button" value="전체조회" id="btnAllSearch" class="btn btn-info btn-sm">
+</div>
+
+<div id="output">
+
+</div>
+
+</body>
+</html> 
