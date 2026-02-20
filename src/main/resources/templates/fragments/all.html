@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+
+<th:block th:fragment="cdn">
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<!-- jQuery 시작 -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<!-- jQuery CDN 끝 -->
+</th:block>
+
+</head>
+<body>
+<div th:fragment="header(name, age)">
+	<img th:src="@{/common/images/img_1.jpg}" style="width: 80px; height: 60px;"/>
+	<span style="font-size: 40px;" title="할아버지도 소고기는 맛잇따!!!">워낭소리</span>
+	
+	<th:block th:if="${name ne null}">
+		<span th:text="|${name}님 로그인|"></span>
+	</th:block>
+	
+	<th:block th:unless="${name ne null}">
+		<a th:href="@{/user/login}">로그인</a>
+	</th:block>
+	<div>
+		<nav>
+			<a href="">한우++</a> | <a href="">한우+</a> | <a href="">한돈</a> | 
+			<a href="">수입산</a>
+		</nav>
+	</div>
+</div>
+
+<div th:fragment="footer">
+	<img th:src="@{/common/images/ox.png}" />집 근처 가까운 곳에서 만나보실 수 있습니다.
+</div>
+
+</body>
+</html> 

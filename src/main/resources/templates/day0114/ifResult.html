@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+
+<style type="text/css">
+
+</style>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script type="text/javascript">
+$(function(){
+
+});//ready
+
+</script>
+</head>
+<body>
+
+<div th:if="${name ne null}">이름이 존재하는 경우</div>
+<div th:unless="${name ne null}">이름이 존재하지 않는 경우</div>
+
+<div th:text="|${role.role} / ${role.userName}|"></div>
+<div th:switch="${role.role}">
+	<div th:case="'ADMIN'">
+		<span th:text="${role.userName}|"></span>님 읽기, 쓰기, 삭제, 변경 가능
+	</div>
+	<div th:case="'USER'">
+		<span th:text="${role.userName}|"></span>님 읽기, 쓰기 가능
+	</div>
+	<div th:case="*">
+		<span th:text="${role.userName}|"></span>님 읽기 가능
+	</div>
+</div>
+
+</body>
+</html> 

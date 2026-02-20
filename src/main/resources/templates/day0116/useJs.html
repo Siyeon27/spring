@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<th:block th:replace="~{fragments/all :: cdn}"></th:block>
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{height: 950px;}
+#footer{height: 100px;}
+
+
+</style>
+<script type="text/javascript">
+$(function(){
+	$("#btn").click(function(){
+		var msg = "오늘은 화창한 금요일";
+		var name= "임성우";
+		
+		var output = `${name}님 ${msg}<br/>`;
+		var output2 = `[[${name}]]님 [[${msg}]]`;
+		$("#output").html(output + output2);
+	});//click
+	
+	$("#btn2").click(function(){
+		alertMsg("[[${name}]]", " [[${msg}]]");
+	})
+});//ready
+
+function alertMsg(name, msg){
+	alert(name + msg);
+}//alertMSg
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block>
+	</div>
+	<div id="container">
+		<input type="button" value="클릭" class="btn btn-info btn-sm" id="btn" />
+		<!-- alertMsg 함수를 호출하고 Controller에서 전달되는 이름과 메시지를 넣어 출력 -->
+		<input type="button" value="클릭2" class="btn btn-info btn-sm" id="btn2" />
+		<input type="button" value="클릭3" class="btn btn-info btn-sm"
+			th:onclick="alertMsg([[${name}]], [[${msg}]])" />
+		<div th:text="${msg}"></div>
+		
+		<div id="output"></div>
+		
+	</div>
+	<div id="footer">
+		<th:block th:replace="~{fragments/all :: footer}" />
+	</div>
+</div>
+</body>
+</html> 
