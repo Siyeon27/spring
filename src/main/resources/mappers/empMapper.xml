@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.sist.emp.EmpMapper">
+	<select id="selectAllEmp" resultType="empDomain">
+		select	empno, ename, job, mgr, hiredate, sal, comm, deptno
+		from	emp
+		order by	hiredate desc
+	</select>
+	
+	<select id="selectDeptEmp" parameterType="int" resultType="empDomain">
+		select	empno, ename, job, mgr, hiredate, sal, comm
+		from	emp
+		where	deptno=#{deptno}
+		order by	hiredate desc
+	</select>
+	
+	<insert id="insertEmp" parameterType="empDTO">
+		insert into	emp(empno, ename, job, mgr, deptno, sal, comm, hiredate)
+		values(#{empno}, #{ename}, #{job}, #{mgr}, #{deptno}, #{sal}, #{comm}, sysdate)
+	</insert>
+</mapper>
