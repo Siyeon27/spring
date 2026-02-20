@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<!-- <th:block th:replace="~{fragments/all :: cdn}"></th:block> -->
+<style type="text/css">
+#wrap{margin: 0px auto; width: 1000px; height: 1200px;}
+#header{height: 150px;}
+#container{height: 950px;}
+#footer{height: 100px;}
+
+
+</style>
+<script type="text/javascript">
+$(function(){
+	
+});//ready
+
+
+</script>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+		<!-- <th:block th:replace="~{fragments/all :: header(${name}, 24)}"></th:block> -->
+	</div>
+	<div id="container">
+		<strong>AOP</strong>
+		<div th:text="${msg}"></div>
+		
+		<a th:href="@{/pointcut}">TestService 클래스에서 String이 반환형이면서 매개변수가 없는 test method</a> <br/>
+		<a th:href="@{/pointcut2}">TestService 클래스에서 String이 반환형이면서 매개변수가 String인 test method</a> <br/>
+		<a th:href="@{/pointcut3}">day0128 패키지에서 모든 클래스가 String이 반환형이면서 매개변수가 String인 test method</a> <br/>
+		<a th:href="@{/pointcut4}">day0128 패키지에서 모든 클래스가 String이 반환형이면서 매개변수가 String이고 search로 시작되는 모든 method</a> <br/>
+		<a th:href="@{/pointcut5}">day0128 모든 패키지의 모든 method</a> <br/>
+		<a th:href="@{/day0129/afterReturning}">@AfterReturning - 반환형 없음</a> <br/>
+		<a th:href="@{/day0129/afterReturning2}">@AfterReturning - 반환형 있음 String</a> <br/>
+		<a th:href="@{/day0129/afterReturning3}">@AfterReturning - 반환형 있음 Domain</a> <br/>
+		<a th:href="@{/day0129/around}">@Around</a> <br/>
+		<a th:href="@{/day0129/afterThrowing}">@AfterThrowing</a> <br/>
+		<a th:href="@{/day0129/arguments}">입력값 받기</a> <br/>
+		<a th:href="@{/day0129/arguments2?name=test&age=27}">입력값 받기 dto</a> <br/>
+	</div>
+	<div id="footer">
+		<!-- <th:block th:replace="~{fragments/all :: footer}" /> -->
+	</div>
+</div>
+</body>
+</html> 
